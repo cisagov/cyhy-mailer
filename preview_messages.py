@@ -43,16 +43,13 @@ from cyhy.mailer.StatsMessage import StatsMessage
 from cyhy.mailer.TmailMessage import TmailMessage
 
 TEST_DATA_DIR = Path(__file__).resolve().parent / "tests" / "data"
-PDF_FILENAME = str(TEST_DATA_DIR / "pdf-sample.pdf")
 CSV_FILENAME = str(TEST_DATA_DIR / "csv-sample.csv")
+PDF_FILENAME = str(TEST_DATA_DIR / "pdf-sample.pdf")
 
-TO_ADDRS = ["recipient@example.com"]
+
+BODY_EXTENSIONS = {"text/plain": "txt", "text/html": "html"}
 ENTITY_ACRONYM = "TEST"
 ENTITY_NAME = "Test Organization"
-TECH_POCS = [
-    {"name": "Test POC One", "email": "poc1@example.com"},
-    {"name": "Test POC Two", "email": "poc2@example.com"},
-]
 SUMMARY_STRINGS = [
     "Out of 100 Federal BOD 18-01 entities, 95 (95.00%) were emailed Trustworthy Email reports.",
     "Out of 100 Federal BOD 18-01 entities, 95 (95.00%) were emailed HTTPS reports.",
@@ -61,8 +58,11 @@ SUMMARY_STRINGS = [
     "Sample Cyber Hygiene report was emailed.",
     "Out of 200 Cyber Hygiene entities, 10 (5.00%) were emailed Cyber Hygiene notifications.",
 ]
-
-BODY_EXTENSIONS = {"text/plain": "txt", "text/html": "html"}
+TECH_POCS = [
+    {"name": "Test POC One", "email": "poc1@example.com"},
+    {"name": "Test POC Two", "email": "poc2@example.com"},
+]
+TO_ADDRS = ["recipient@example.com"]
 
 
 def cybex_previews(report_date):
